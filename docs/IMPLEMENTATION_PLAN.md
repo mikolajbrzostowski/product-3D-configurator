@@ -21,6 +21,10 @@ customization as early as possible.
 
 Critical path: T1 → T2 → T4 → T7 → T8 → T9 → T10. T3, T5 and T6 can proceed in parallel with T2.
 
+**Status (2026-12-21):** T1–T11 done. Verified by `npm run typecheck`, `npm test` (57 unit tests),
+`npm run build`, and `npm run e2e` (packed tarball installed into `examples/consumer`, single
+React / Three.js / R3F instance, Playwright smoke test green).
+
 ## Future enhancements (not in MVP)
 
 - Load GLTF/GLB product models alongside procedural ones.

@@ -88,8 +88,9 @@ loading, screenshot/export, i18n.
    copy of `react`, `three` and `@react-three/fiber` (`npm ls`).
 3. The consumer app type-checks, builds and passes a Playwright smoke test: a WebGL canvas renders,
    no console errors, and changing text and shape produces a new `onChange` configuration.
-4. All three mug shapes can be selected interactively; text stays on the surface, opposite the
-   handle, inside the printable area, on every shape.
+4. All three mug shapes can be selected interactively; text stays on the surface, on the front
+   face (90° from the handle, visible when the handle points right), inside the printable area, on
+   every shape.
 5. Glazes and fonts are passed in by the consuming app (the playground uses its own font files and a
    generated texture).
 6. A configuration serialized to JSON and loaded back produces the same preview.
