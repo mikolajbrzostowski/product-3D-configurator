@@ -237,3 +237,4 @@ docs/                           specification, architecture, implementation plan
 ## License
 
 [MIT](LICENSE). Third-party notices: [THIRD_PARTY.md](THIRD_PARTY.md).
+# product-3D-configurator
