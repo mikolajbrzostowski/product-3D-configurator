@@ -11,6 +11,7 @@
     "build:lib": "npm run build -w product-configurator",
     "dev": "npm run dev -w playground",
     "test": "vitest run",
+    "deploy:demo": "npm run build -w playground && cd /tmp && npx wrangler deploy --assets \"$OLDPWD/apps/playground/dist\" --name product-3d-configurator --compatibility-date 2026-12-01",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "pack:lib": "npm run build:lib && cd packages/product-configurator && npm pack --pack-destination ../../examples/consumer/vendor",
     "e2e": "npm run pack:lib && cd examples/consumer && rm -rf node_modules/product-configurator package-lock.json && npm install --no-audit --no-fund && npm run typecheck && npm run build && npm run test:e2e",
@@ -23,6 +24,6 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mikolajbrzostowski/product-configurator.git"
+    "url": "git+https://github.com/mikolajbrzostowski/product-3D-configurator.git"
   }
 }

@@ -7,8 +7,8 @@ Thanks for your interest in product-configurator! Bug reports, ideas and pull re
 Requirements: Node ≥ 20.19, npm ≥ 10.
 
 ```bash
-git clone https://github.com/mikolajbrzostowski/product-configurator.git
-cd product-configurator
+git clone https://github.com/mikolajbrzostowski/product-3D-configurator.git
+cd product-3D-configurator
 npm install
 npm run dev        # playground at http://localhost:5173
 ```

@@ -4,14 +4,14 @@
   "description": "Lightweight, extensible 3D product configurator for React (React Three Fiber). Ships a procedural ceramic mug as the reference product.",
   "license": "MIT",
   "author": "Mikolaj Brzostowski",
-  "homepage": "https://github.com/mikolajbrzostowski/product-configurator#readme",
+  "homepage": "https://github.com/mikolajbrzostowski/product-3D-configurator#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mikolajbrzostowski/product-configurator.git",
+    "url": "git+https://github.com/mikolajbrzostowski/product-3D-configurator.git",
     "directory": "packages/product-configurator"
   },
   "bugs": {
-    "url": "https://github.com/mikolajbrzostowski/product-configurator/issues"
+    "url": "https://github.com/mikolajbrzostowski/product-3D-configurator/issues"
   },
   "type": "module",
   "keywords": [

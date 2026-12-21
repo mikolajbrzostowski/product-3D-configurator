@@ -8,7 +8,7 @@ and personal attacks are not tolerated.
 ## Reporting
 
 Report unacceptable behaviour privately by opening a
-[private security advisory](https://github.com/mikolajbrzostowski/product-configurator/security/advisories/new)
+[private security advisory](https://github.com/mikolajbrzostowski/product-3D-configurator/security/advisories/new)
 (mark it as a conduct report) or by contacting the maintainer through their GitHub profile.
 Reports are handled confidentially. Maintainers may remove comments, lock threads or ban participants
 who violate this code.

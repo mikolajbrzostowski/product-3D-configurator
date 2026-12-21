@@ -1,5 +1,10 @@
 # product-configurator
 
+[![CI](https://github.com/mikolajbrzostowski/product-3D-configurator/actions/workflows/ci.yml/badge.svg)](https://github.com/mikolajbrzostowski/product-3D-configurator/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/product-configurator)](https://www.npmjs.com/package/product-configurator)
+[![license](https://img.shields.io/npm/l/product-configurator)](LICENSE)
+[![types](https://img.shields.io/npm/types/product-configurator)](https://www.npmjs.com/package/product-configurator)
+
 A lightweight, open-source 3D product configurator for React, built on
 [Three.js](https://threejs.org), [React Three Fiber](https://r3f.docs.pmnd.rs) and
 [Drei](https://drei.docs.pmnd.rs).
@@ -7,6 +12,10 @@ A lightweight, open-source 3D product configurator for React, built on
 It ships a procedural **ceramic mug** as its reference product: customers pick a shape and glaze,
 add their own text, choose font, colour and size, and see the result live in 3D. Other products plug
 in by writing a single React Three Fiber component.
+
+**[Live demo](https://product-3d-configurator.mikolaj-brzostowski.workers.dev)**
+
+[![Mug configurator playground: shape, glaze, text and font controls next to a 3D speckled mug](https://raw.githubusercontent.com/mikolajbrzostowski/product-3D-configurator/main/docs/images/playground.png)](https://product-3d-configurator.mikolaj-brzostowski.workers.dev)
 
 - **Typed, serializable state** — configurations are plain JSON (`{ productId, values }`) with
   normalization and validation helpers.
@@ -237,4 +246,3 @@ docs/                           specification, architecture, implementation plan
 ## License
 
 [MIT](LICENSE). Third-party notices: [THIRD_PARTY.md](THIRD_PARTY.md).
-# product-3D-configurator
