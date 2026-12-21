@@ -83,9 +83,9 @@ loading, screenshot/export, i18n.
 
 ## Acceptance criteria
 
-1. `npm run typecheck`, `npm test` and `npm run build` succeed from a clean clone.
+1. `bun run typecheck`, `bun run test` and `bun run build` succeed from a clean clone.
 2. The packed tarball installs into a separate Vite + React app (`examples/consumer`) with a single
-   copy of `react`, `three` and `@react-three/fiber` (`npm ls`).
+   copy of `react`, `three` and `@react-three/fiber` (`bun pm ls`).
 3. The consumer app type-checks, builds and passes a Playwright smoke test: a WebGL canvas renders,
    no console errors, and changing text and shape produces a new `onChange` configuration.
 4. All three mug shapes can be selected interactively; text stays on the surface, on the front

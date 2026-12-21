@@ -7,23 +7,27 @@
     "apps/*"
   ],
   "scripts": {
-    "build": "npm run build -w product-configurator && npm run build -w playground",
-    "build:lib": "npm run build -w product-configurator",
-    "dev": "npm run dev -w playground",
+    "build": "bun run build:lib && bun run --cwd apps/playground build",
+    "build:lib": "bun run --cwd packages/product-configurator build",
+    "dev": "bun run --cwd apps/playground dev",
     "test": "vitest run",
-    "deploy:demo": "npm run build -w playground && cd /tmp && npx wrangler deploy --assets \"$OLDPWD/apps/playground/dist\" --name product-3d-configurator --compatibility-date 2026-12-01",
-    "typecheck": "npm run typecheck --workspaces --if-present",
-    "pack:lib": "npm run build:lib && cd packages/product-configurator && npm pack --pack-destination ../../examples/consumer/vendor",
-    "e2e": "npm run pack:lib && cd examples/consumer && rm -rf node_modules/product-configurator package-lock.json && npm install --no-audit --no-fund && npm run typecheck && npm run build && npm run test:e2e",
-    "check:pack": "npm run build:lib && npm run check:pack -w product-configurator",
-    "check:publint": "npm run build:lib && npx --yes publint packages/product-configurator && cd packages/product-configurator && npx --yes @arethetypeswrong/cli --pack . --profile esm-only --exclude-entrypoints ./styles.css"
+    "deploy:demo": "bun run --cwd apps/playground build && cd /tmp && bunx wrangler deploy --assets \"$OLDPWD/apps/playground/dist\" --name product-3d-configurator --compatibility-date 2026-12-01",
+    "typecheck": "bun run --cwd packages/product-configurator typecheck && bun run --cwd apps/playground typecheck",
+    "pack:lib": "bun run build:lib && mkdir -p examples/consumer/vendor && cd packages/product-configurator && bun pm pack --destination ../../examples/consumer/vendor",
+    "e2e": "bun run pack:lib && cd examples/consumer && rm -rf node_modules/product-configurator bun.lock && bun install && bun run typecheck && bun run build && bun run test:e2e",
+    "check:pack": "bun run build:lib && bun run --cwd packages/product-configurator check:pack",
+    "check:publint": "bun run build:lib && bunx publint packages/product-configurator && cd packages/product-configurator && bunx @arethetypeswrong/cli --pack . --profile esm-only --exclude-entrypoints ./styles.css"
   },
   "engines": {
-    "node": ">=20.19"
+    "node": ">=24"
   },
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mikolajbrzostowski/product-3D-configurator.git"
+  },
+  "packageManager": "bun@1.5.0",
+  "devDependencies": {
+    "vitest": "^5.1.2"
   }
 }

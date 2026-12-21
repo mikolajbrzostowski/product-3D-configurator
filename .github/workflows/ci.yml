@@ -11,31 +11,35 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node: [20, 22]
+        node: [24]
     steps:
       - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version-file: package.json }
       - uses: actions/setup-node@v4
-        with: { node-version: '${{ matrix.node }}', cache: npm }
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
-      - run: npm run build
-      - run: npm run check:pack
-      - run: npm run check:publint
+        with: { node-version: '${{ matrix.node }}' }
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun run test
+      - run: bun run build
+      - run: bun run check:pack
+      - run: bun run check:publint
 
   e2e:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version-file: package.json }
       - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm }
-      - run: npm ci
-      - run: npm run pack:lib
-      - run: npm install --no-audit --no-fund
+        with: { node-version: 24 }
+      - run: bun install --frozen-lockfile
+      - run: bun run pack:lib
+      - run: bun install
         working-directory: examples/consumer
-      - run: npx playwright install --with-deps chromium
+      - run: bunx playwright install --with-deps chromium
         working-directory: examples/consumer
-      - run: npm run typecheck && npm run build && npm run test:e2e
+      - run: bun run typecheck && bun run build && bun run test:e2e
         working-directory: examples/consumer
       - uses: actions/upload-artifact@v4
         if: failure()

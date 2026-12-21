@@ -1,10 +1,9 @@
-// Fails if the npm tarball contains anything other than dist/, README, LICENSE, THIRD_PARTY and package.json.
+// Fails if the package tarball contains anything other than dist/, README, LICENSE, THIRD_PARTY and package.json.
 import { execFileSync } from 'node:child_process';
 
-const out = execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], { encoding: 'utf8' });
-const parsed = JSON.parse(out);
-const info = Array.isArray(parsed) ? parsed[0] : Object.values(parsed)[0];
-const files = info.files.map((f) => f.path);
+// `bun pm pack --dry-run` lists every file as `packed <size> <path>` (and runs the prepack hook).
+const out = execFileSync('bun', ['pm', 'pack', '--dry-run'], { encoding: 'utf8' });
+const files = [...out.matchAll(/^packed\s+\S+\s+(\S+)$/gm)].map((m) => m[1]);
 const allowed = (f) => f.startsWith('dist/') || ['package.json', 'README.md', 'LICENSE', 'THIRD_PARTY.md'].includes(f);
 const bad = files.filter((f) => !allowed(f) || /\.(test|spec)\./.test(f));
 if (bad.length) {

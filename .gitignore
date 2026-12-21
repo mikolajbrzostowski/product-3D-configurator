@@ -4,7 +4,6 @@ dist/
 examples/consumer/vendor/
 examples/consumer/test-results/
 examples/consumer/playwright-report/
-examples/consumer/package-lock.json
 .DS_Store
 *.log
 .vite/
@@ -13,3 +12,4 @@ packages/product-configurator/LICENSE
 packages/product-configurator/README.md
 packages/product-configurator/THIRD_PARTY.md
 .claude/
+examples/consumer/bun.lock

@@ -12,7 +12,7 @@ export default defineConfig({
     launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] },
   },
   webServer: {
-    command: 'npm run preview',
+    command: 'bun run preview',
     url: 'http://localhost:4173',
     reuseExistingServer: false,
     timeout: 60_000,

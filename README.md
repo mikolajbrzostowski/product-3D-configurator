@@ -203,18 +203,18 @@ function VaseModel({ values }: ProductModelProps<ValuesOf<typeof vase>>) {
 
 ## Local development
 
-Requirements: Node ≥ 20.19, npm ≥ 10.
+Requirements: [Bun](https://bun.sh) ≥ 1.5 and Node ≥ 24.
 
 ```bash
-npm install
-npm run dev          # playground at http://localhost:5173
-npm test             # unit tests (Vitest)
-npm run typecheck    # strict TypeScript across workspaces
-npm run build        # library + playground production builds
-npm run e2e          # pack the library, install it into examples/consumer, build, Playwright smoke test
+bun install
+bun run dev          # playground at http://localhost:5173
+bun run test             # unit tests (Vitest)
+bun run typecheck    # strict TypeScript across workspaces
+bun run build        # library + playground production builds
+bun run e2e          # pack the library, install it into examples/consumer, build, Playwright smoke test
 ```
 
-The first `npm run e2e` needs Playwright's Chromium: `cd examples/consumer && npx playwright install chromium`.
+The first `bun run e2e` needs Playwright's Chromium: `cd examples/consumer && bunx playwright install chromium`.
 
 Repository layout:
 

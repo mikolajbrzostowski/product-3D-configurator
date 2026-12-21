@@ -4,23 +4,23 @@ Thanks for your interest in product-configurator! Bug reports, ideas and pull re
 
 ## Setup
 
-Requirements: Node ≥ 20.19, npm ≥ 10.
+Requirements: [Bun](https://bun.sh) ≥ 1.5 and Node ≥ 24.
 
 ```bash
 git clone https://github.com/mikolajbrzostowski/product-3D-configurator.git
 cd product-3D-configurator
-npm install
-npm run dev        # playground at http://localhost:5173
+bun install
+bun run dev        # playground at http://localhost:5173
 ```
 
 ## Before opening a pull request
 
 ```bash
-npm run typecheck
-npm test
-npm run build
-npm run check:pack   # tarball contains only dist + docs
-npm run e2e          # optional locally, runs in CI; needs `npx playwright install chromium` once
+bun run typecheck
+bun run test
+bun run build
+bun run check:pack   # tarball contains only dist + docs
+bun run e2e          # optional locally, runs in CI; needs `bunx playwright install chromium` once
 ```
 
 - Keep the library generic: nothing product-specific belongs in `src/viewer`, `src/core` or `src/configurator`.
