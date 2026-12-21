@@ -1,0 +1,33 @@
+{
+  "name": "product-configurator-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "bun run build:lib && bun run --cwd apps/playground build",
+    "build:lib": "bun run --cwd packages/product-configurator build",
+    "dev": "bun run --cwd apps/playground dev",
+    "test": "vitest run",
+    "deploy:demo": "bun run --cwd apps/playground build && cd /tmp && bunx wrangler deploy --assets \"$OLDPWD/apps/playground/dist\" --name product-3d-configurator --compatibility-date 2026-12-01",
+    "typecheck": "bun run --cwd packages/product-configurator typecheck && bun run --cwd apps/playground typecheck",
+    "pack:lib": "bun run build:lib && mkdir -p examples/consumer/vendor && cd packages/product-configurator && bun pm pack --destination ../../examples/consumer/vendor",
+    "e2e": "bun run pack:lib && cd examples/consumer && rm -rf node_modules/product-configurator bun.lock && bun install && bun run typecheck && bun run build && bun run test:e2e",
+    "check:pack": "bun run build:lib && bun run --cwd packages/product-configurator check:pack",
+    "check:publint": "bun run build:lib && bunx publint packages/product-configurator && cd packages/product-configurator && bunx @arethetypeswrong/cli --pack . --profile esm-only --exclude-entrypoints ./styles.css"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mikolajbrzostowski/product-3D-configurator.git"
+  },
+  "packageManager": "bun@1.5.0",
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}

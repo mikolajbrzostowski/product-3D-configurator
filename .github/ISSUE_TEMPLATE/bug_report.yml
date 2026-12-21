@@ -1,0 +1,18 @@
+name: Bug report
+description: Something doesn't work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: Include what you expected instead }
+    validations: { required: true }
+  - type: input
+    id: repro
+    attributes: { label: Minimal reproduction, description: StackBlitz, CodeSandbox or repo link }
+    validations: { required: true }
+  - type: textarea
+    id: env
+    attributes:
+      label: Versions
+      description: product-configurator, react, three, @react-three/fiber, @react-three/drei, browser and OS
+    validations: { required: true }

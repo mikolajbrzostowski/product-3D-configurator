@@ -1,0 +1,27 @@
+name: Release
+# Publishes to npm with provenance when a GitHub Release is published.
+# Requires an npm automation token in the NPM_TOKEN repository secret
+# (or npm trusted publishing configured for this workflow).
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version-file: package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, registry-url: 'https://registry.npmjs.org' }
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck && bun run test && bun run build && bun run check:pack
+      - run: npm publish --provenance --access public
+        working-directory: packages/product-configurator
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
