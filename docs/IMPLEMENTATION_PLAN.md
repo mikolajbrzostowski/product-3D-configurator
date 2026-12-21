@@ -1,7 +1,7 @@
 # Implementation plan
 
-Tasks are ordered by priority; each ends in a local commit. The goal is a working end-to-end mug
-customization as early as possible.
+Design history of the MVP: tasks in priority order, aiming for a working end-to-end mug
+customization as early as possible. For what comes next, see the roadmap in the README.
 
 ## MVP
 

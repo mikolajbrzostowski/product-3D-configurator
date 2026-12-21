@@ -13,9 +13,16 @@
     "test": "vitest run",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "pack:lib": "npm run build:lib && cd packages/product-configurator && npm pack --pack-destination ../../examples/consumer/vendor",
-    "e2e": "npm run pack:lib && cd examples/consumer && rm -rf node_modules/product-configurator package-lock.json && npm install --no-audit --no-fund && npm run typecheck && npm run build && npm run test:e2e"
+    "e2e": "npm run pack:lib && cd examples/consumer && rm -rf node_modules/product-configurator package-lock.json && npm install --no-audit --no-fund && npm run typecheck && npm run build && npm run test:e2e",
+    "check:pack": "npm run build:lib && npm run check:pack -w product-configurator",
+    "check:publint": "npm run build:lib && npx --yes publint packages/product-configurator && cd packages/product-configurator && npx --yes @arethetypeswrong/cli --pack . --profile esm-only --exclude-entrypoints ./styles.css"
   },
   "engines": {
     "node": ">=20.19"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mikolajbrzostowski/product-configurator.git"
   }
 }
