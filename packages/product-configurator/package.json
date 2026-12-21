@@ -1,0 +1,51 @@
+{
+  "name": "product-configurator",
+  "version": "0.1.0",
+  "description": "Lightweight, extensible 3D product configurator for React (React Three Fiber). Ships a procedural ceramic mug as the reference product.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": ["3d", "product-configurator", "react", "three", "react-three-fiber", "mug", "customization"],
+  "sideEffects": ["**/*.css"],
+  "files": ["dist", "README.md", "LICENSE"],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./mug": {
+      "types": "./dist/types/mug/index.d.ts",
+      "import": "./dist/mug.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "rm -rf dist && vite build && tsc -p tsconfig.build.json && cp src/styles.css dist/styles.css",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "cp ../../LICENSE ./LICENSE && cp ../../README.md ./README.md"
+  },
+  "peerDependencies": {
+    "@react-three/drei": "^10.0.0",
+    "@react-three/fiber": "^9.0.0",
+    "react": ">=19 <19.4",
+    "react-dom": ">=19 <19.4",
+    "three": ">=0.160.0"
+  },
+  "devDependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "react": "~19.3.1",
+    "react-dom": "~19.3.1",
+    "three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

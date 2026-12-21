@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.tgz
+examples/consumer/vendor/
+examples/consumer/test-results/
+examples/consumer/playwright-report/
+examples/consumer/package-lock.json
+.DS_Store
+*.log
+.vite/
+coverage/

@@ -1,0 +1,21 @@
+{
+  "name": "product-configurator-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w product-configurator && npm run build -w playground",
+    "build:lib": "npm run build -w product-configurator",
+    "dev": "npm run dev -w playground",
+    "test": "vitest run",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "pack:lib": "npm run build:lib && cd packages/product-configurator && npm pack --pack-destination ../../examples/consumer/vendor",
+    "e2e": "npm run pack:lib && cd examples/consumer && npm install --no-audit --no-fund && npm run typecheck && npm run build && npm run test:e2e"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}
