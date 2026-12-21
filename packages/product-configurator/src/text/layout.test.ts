@@ -16,8 +16,15 @@ describe('layoutText', () => {
     expect(r.lines).toEqual([{ text: 'Hello', x: 100, y: 50, width: 50 }]);
   });
 
-  it('wraps words onto multiple lines', () => {
+  it('keeps a paragraph on one line when moderate shrinking is enough', () => {
+    // 14 chars × 10 px = 140 px at 20 px; fits 100 px at ~14 px (≥ 60 % of 20).
     const r = layoutText('aaaa bbbb cccc', { width: 100, height: 200, fontSize: 20, measure });
+    expect(r.lines.map((l) => l.text)).toEqual(['aaaa bbbb cccc']);
+    expect(r.fontSize).toBe(14);
+  });
+
+  it('wraps words onto multiple lines', () => {
+    const r = layoutText('aaaa bbbb cccc', { width: 100, height: 200, fontSize: 20, measure, singleLineScale: 1 });
     expect(r.lines.map((l) => l.text)).toEqual(['aaaa bbbb', 'cccc']);
     expect(r.fontSize).toBe(20);
     // Lines are vertically centred around the middle.

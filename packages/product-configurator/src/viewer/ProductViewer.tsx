@@ -50,7 +50,7 @@ export interface ProductViewerProps<V = ConfigurationValues, R = unknown> {
   environment?: boolean;
   /** Initial vertical field of view in degrees. Default `32`. */
   fov?: number;
-  /** Initial camera direction (normalized internally); distance is computed by framing. Default `[0.9, 0.55, 1.6]`. */
+  /** Initial camera direction (normalized internally); distance is computed by framing. Default `[0.45, 0.5, 1.6]`. */
   cameraDirection?: [number, number, number];
   /** Called when the model, an asset, or WebGL fails. */
   onError?: (error: Error) => void;
@@ -107,7 +107,7 @@ export function ProductViewer<V, R>(props: ProductViewerProps<V, R>) {
     shadows = true,
     environment = true,
     fov = 32,
-    cameraDirection = [0.9, 0.55, 1.6],
+    cameraDirection = [0.45, 0.5, 1.6],
     onError,
     fallback,
     ariaLabel = 'Interactive 3D product preview',

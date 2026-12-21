@@ -30,9 +30,22 @@ const cache = new Map<string, Promise<boolean>>();
 /**
  * Makes sure a font is ready before drawing with it. Resolves `true` when the font is available,
  * `false` when it could not be loaded (drawing then uses the fallback family). Never rejects.
- * Results are cached per font.
+ *
+ * Pass `sampleText` to also load the `unicode-range` subsets needed for those characters
+ * (e.g. accented letters served from a separate font file).
  */
-export function loadFont(font: FontDefinition): Promise<boolean> {
+export async function loadFont(font: FontDefinition, sampleText?: string): Promise<boolean> {
+  const ready = await registerFont(font);
+  if (!ready || !sampleText) return ready;
+  try {
+    await document.fonts.load(fontShorthand(font, 48), sampleText);
+  } catch {
+    // Missing subsets fall back to other fonts per character; not fatal.
+  }
+  return true;
+}
+
+function registerFont(font: FontDefinition): Promise<boolean> {
   if (typeof document === 'undefined' || !('fonts' in document)) return Promise.resolve(false);
   const key = [font.family, font.weight ?? 400, font.style ?? 'normal', font.url ?? ''].join('|');
   let pending = cache.get(key);

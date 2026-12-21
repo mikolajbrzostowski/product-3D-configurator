@@ -113,7 +113,7 @@ export function createMugProduct(resources: MugResources, settings: MugProductSe
         max: 100,
         step: 5,
         unit: '%',
-        default: d.textSize ?? 55,
+        default: d.textSize ?? 45,
       },
     },
   };

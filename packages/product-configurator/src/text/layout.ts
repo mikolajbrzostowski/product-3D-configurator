@@ -12,6 +12,11 @@ export interface TextLayoutOptions {
   lineHeight?: number;
   /** Inner padding on every side. Default `0`. */
   padding?: number;
+  /**
+   * Before wrapping, a paragraph is kept on one line if that needs at most this much shrinking
+   * (fraction of `fontSize`). Default `0.6`.
+   */
+  singleLineScale?: number;
   /** Width of `text` rendered at `fontSize`. Assumed proportional to the font size. */
   measure: (text: string, fontSize: number) => number;
 }
@@ -66,10 +71,21 @@ export function layoutText(text: string, options: TextLayoutOptions): TextLayout
   if (!trimmed) return { fontSize: options.fontSize, lines: [], overflow: false };
 
   let fontSize = Math.max(minFontSize, options.fontSize);
+  // Prefer one line per paragraph when only moderate shrinking is needed: it reads better on a mug.
+  const paragraphs = trimmed.split('\n');
+  const widest = Math.max(...paragraphs.map((p) => measure(p.trim(), fontSize)));
+  const singleLineSize = Math.min(
+    fontSize,
+    widest > 0 ? (fontSize * innerW) / widest : fontSize,
+    innerH / (paragraphs.length * lineHeight),
+  );
+  const keepLines = singleLineSize >= fontSize * (options.singleLineScale ?? 0.6) && singleLineSize >= minFontSize;
+  if (keepLines) fontSize = Math.floor(singleLineSize);
+
   let lines: string[] = [];
   let overflow = false;
   for (;;) {
-    lines = wrap(trimmed, innerW, fontSize, measure);
+    lines = keepLines ? paragraphs.map((p) => p.trim()) : wrap(trimmed, innerW, fontSize, measure);
     const fitsWidth = lines.every((l) => measure(l, fontSize) <= innerW);
     const fitsHeight = lines.length * fontSize * lineHeight <= innerH || lines.length === 1 && fontSize <= innerH;
     if (fitsWidth && fitsHeight) break;

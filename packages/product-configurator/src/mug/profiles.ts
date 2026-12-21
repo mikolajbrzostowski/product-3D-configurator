@@ -77,7 +77,7 @@ export function classicProfile(params: ProfileParams = {}): MugProfile {
     ...b,
     radius: () => r,
     handle: { top: 0.8, bottom: 0.26, reach: 0.034, thickness: 0.0065, ...params.handle },
-    printArea: { bottom: 0.2, top: 0.84, arc: 2.3, ...params.printArea },
+    printArea: { bottom: 0.2, top: 0.84, arc: 2.0, ...params.printArea },
   };
 }
 
@@ -100,7 +100,7 @@ export function roundedProfile(params: ProfileParams = {}): MugProfile {
       return belly + (rim - belly) * (1 - Math.cos((k * Math.PI) / 2));
     },
     handle: { top: 0.78, bottom: 0.3, reach: 0.03, thickness: 0.0065, ...params.handle },
-    printArea: { bottom: 0.24, top: 0.78, arc: 2.1, ...params.printArea },
+    printArea: { bottom: 0.24, top: 0.78, arc: 1.9, ...params.printArea },
   };
 }
 
@@ -113,7 +113,7 @@ export function taperedProfile(params: ProfileParams = {}): MugProfile {
     ...b,
     radius: (t) => foot + (rim - foot) * t,
     handle: { top: 0.8, bottom: 0.3, reach: 0.032, thickness: 0.0065, ...params.handle },
-    printArea: { bottom: 0.22, top: 0.84, arc: 2.2, ...params.printArea },
+    printArea: { bottom: 0.22, top: 0.84, arc: 1.9, ...params.printArea },
   };
 }
 

@@ -21,7 +21,7 @@ describe('createMugProduct', () => {
     const mug = createMugProduct(resources);
     const config = createConfiguration(mug);
     expect(validateConfiguration(mug, config).valid).toBe(true);
-    expect(config.values).toMatchObject({ shape: 'classic', glaze: 'cream', text: '', font: 'serif', textSize: 55 });
+    expect(config.values).toMatchObject({ shape: 'classic', glaze: 'cream', text: '', font: 'serif', textSize: 45 });
   });
 
   it('honours settings and valid defaults, ignores unknown ids', () => {

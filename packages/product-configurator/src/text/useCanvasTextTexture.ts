@@ -49,7 +49,7 @@ export function useCanvasTextTexture(options: CanvasTextOptions): CanvasTexture 
     const canvas = texture.image as HTMLCanvasElement;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    void loadFont(font).then(() => {
+    void loadFont(font, text).then(() => {
       if (cancelled) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       const pad = canvas.height * padding;
