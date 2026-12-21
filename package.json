@@ -13,7 +13,7 @@
     "test": "vitest run",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "pack:lib": "npm run build:lib && cd packages/product-configurator && npm pack --pack-destination ../../examples/consumer/vendor",
-    "e2e": "npm run pack:lib && cd examples/consumer && npm install --no-audit --no-fund && npm run typecheck && npm run build && npm run test:e2e"
+    "e2e": "npm run pack:lib && cd examples/consumer && rm -rf node_modules/product-configurator package-lock.json && npm install --no-audit --no-fund && npm run typecheck && npm run build && npm run test:e2e"
   },
   "engines": {
     "node": ">=20.19"

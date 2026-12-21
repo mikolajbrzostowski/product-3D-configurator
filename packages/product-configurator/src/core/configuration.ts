@@ -11,7 +11,7 @@ import type {
   RangeOption,
   TextOption,
   ValuesOf,
-} from './definition';
+} from './definition.js';
 
 /** A complete, JSON-serializable configuration of a product. */
 export interface Configuration<V = ConfigurationValues> {

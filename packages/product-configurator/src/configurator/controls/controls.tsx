@@ -1,5 +1,5 @@
 import { useId, type ComponentType, type ReactNode } from 'react';
-import { normalizeHexColor } from '../../core/configuration';
+import { normalizeHexColor } from '../../core/configuration.js';
 import type {
   ColorOption,
   OptionDefinition,
@@ -10,7 +10,7 @@ import type {
   SelectOption,
   TextOption,
   ValuesOf,
-} from '../../core/definition';
+} from '../../core/definition.js';
 
 /** Props received by a control for a single option. */
 export interface OptionControlProps<O extends OptionDefinition = OptionDefinition> {

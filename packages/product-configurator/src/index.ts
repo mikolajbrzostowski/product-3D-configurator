@@ -25,7 +25,7 @@ export {
   type TextOption,
   type ValueOf,
   type ValuesOf,
-} from './core/definition';
+} from './core/definition.js';
 export {
   coerceOptionValue,
   configurationsEqual,
@@ -42,7 +42,7 @@ export {
   type ConfigurationOf,
   type ValidationIssue,
   type ValidationResult,
-} from './core/configuration';
+} from './core/configuration.js';
 
 // Generic viewer
 export {
@@ -51,17 +51,17 @@ export {
   type ProductModel,
   type ProductModelProps,
   type ProductViewerProps,
-} from './viewer/ProductViewer';
-export type { OrbitSettings } from './viewer/Studio';
-export { ErrorBoundary } from './viewer/ErrorBoundary';
+} from './viewer/ProductViewer.js';
+export type { OrbitSettings } from './viewer/Studio.js';
+export { ErrorBoundary } from './viewer/ErrorBoundary.js';
 
 // Configurator
-export { ProductConfigurator, type ProductConfiguratorProps } from './configurator/ProductConfigurator';
+export { ProductConfigurator, type ProductConfiguratorProps } from './configurator/ProductConfigurator.js';
 export {
   useConfiguration,
   type ConfigurationState,
   type UseConfigurationOptions,
-} from './configurator/useConfiguration';
+} from './configurator/useConfiguration.js';
 export {
   ColorControl,
   DefaultControls,
@@ -72,7 +72,7 @@ export {
   type ControlsProps,
   type OptionComponents,
   type OptionControlProps,
-} from './configurator/controls/controls';
+} from './configurator/controls/controls.js';
 
 // Text rendering utilities (useful for custom products)
 export {
@@ -80,6 +80,6 @@ export {
   type TextLayout,
   type TextLayoutLine,
   type TextLayoutOptions,
-} from './text/layout';
-export { loadFont, type FontDefinition } from './text/fonts';
-export { useCanvasTextTexture, type CanvasTextOptions } from './text/useCanvasTextTexture';
+} from './text/layout.js';
+export { loadFont, type FontDefinition } from './text/fonts.js';
+export { useCanvasTextTexture, type CanvasTextOptions } from './text/useCanvasTextTexture.js';

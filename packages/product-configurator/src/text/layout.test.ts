@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { layoutText } from './layout';
+import { layoutText } from './layout.js';
 
 // Every character is 0.5em wide.
 const measure = (s: string, px: number) => s.length * px * 0.5;

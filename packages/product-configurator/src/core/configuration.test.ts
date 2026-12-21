@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
-import { checkProductDefinition, defineProduct, type ValuesOf } from './definition';
+import { checkProductDefinition, defineProduct, type ValuesOf } from './definition.js';
 import {
   configurationsEqual,
   createConfiguration,
@@ -10,7 +10,7 @@ import {
   setOptionValue,
   snapToRange,
   validateConfiguration,
-} from './configuration';
+} from './configuration.js';
 
 const product = defineProduct({
   id: 'test-mug',

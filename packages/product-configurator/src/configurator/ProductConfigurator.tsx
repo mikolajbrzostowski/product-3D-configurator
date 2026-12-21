@@ -1,9 +1,9 @@
 import type { ComponentType, CSSProperties } from 'react';
-import type { ConfigurationOf } from '../core/configuration';
-import type { ProductDefinition, ValuesOf } from '../core/definition';
-import { ProductViewer, type ProductModel, type ProductViewerProps } from '../viewer/ProductViewer';
-import { DefaultControls, type ControlsProps, type OptionComponents } from './controls/controls';
-import { useConfiguration } from './useConfiguration';
+import type { ConfigurationOf } from '../core/configuration.js';
+import type { ProductDefinition, ValuesOf } from '../core/definition.js';
+import { ProductViewer, type ProductModel, type ProductViewerProps } from '../viewer/ProductViewer.js';
+import { DefaultControls, type ControlsProps, type OptionComponents } from './controls/controls.js';
+import { useConfiguration } from './useConfiguration.js';
 
 /** Props of {@link ProductConfigurator}. */
 export interface ProductConfiguratorProps<P extends ProductDefinition, R> {

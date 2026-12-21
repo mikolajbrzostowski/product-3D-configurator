@@ -2,14 +2,14 @@ import { useTexture } from '@react-three/drei';
 import { useThree } from '@react-three/fiber';
 import { Suspense, useEffect, useLayoutEffect, useMemo } from 'react';
 import { MeshPhysicalMaterial, RepeatWrapping, SRGBColorSpace, type BufferGeometry, type Texture } from 'three';
-import type { FontDefinition } from '../text/fonts';
-import { useCanvasTextTexture } from '../text/useCanvasTextTexture';
-import { ErrorBoundary } from '../viewer/ErrorBoundary';
-import { useFrameOnChange, type ProductModelProps } from '../viewer/ProductViewer';
-import { createBodyGeometry, createHandleGeometry, createPrintBandGeometry, printAreaSize } from './geometry';
-import type { GlazePreset, MugResources } from './glaze';
-import type { MugValues } from './product';
-import { defaultMugProfiles, type MugProfile } from './profiles';
+import type { FontDefinition } from '../text/fonts.js';
+import { useCanvasTextTexture } from '../text/useCanvasTextTexture.js';
+import { ErrorBoundary } from '../viewer/ErrorBoundary.js';
+import { useFrameOnChange, type ProductModelProps } from '../viewer/ProductViewer.js';
+import { createBodyGeometry, createHandleGeometry, createPrintBandGeometry, printAreaSize } from './geometry.js';
+import type { GlazePreset, MugResources } from './glaze.js';
+import type { MugValues } from './product.js';
+import { defaultMugProfiles, type MugProfile } from './profiles.js';
 
 const TEXT_TEXTURE_WIDTH = 2048;
 

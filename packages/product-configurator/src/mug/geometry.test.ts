@@ -10,8 +10,8 @@ import {
   normalizedArcLengths,
   outerRadiusAt,
   printAreaSize,
-} from './geometry';
-import { defaultMugProfiles } from './profiles';
+} from './geometry.js';
+import { defaultMugProfiles } from './profiles.js';
 
 function attr(geometry: BufferGeometry, name: string) {
   return geometry.getAttribute(name);

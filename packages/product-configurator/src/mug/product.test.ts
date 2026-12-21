@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { checkProductDefinition } from '../core/definition';
-import { createConfiguration, normalizeConfiguration, validateConfiguration } from '../core/configuration';
-import { basicFonts, basicGlazes } from './glaze';
-import { createMugProduct } from './product';
-import { defaultMugProfiles } from './profiles';
+import { checkProductDefinition } from '../core/definition.js';
+import { createConfiguration, normalizeConfiguration, validateConfiguration } from '../core/configuration.js';
+import { basicFonts, basicGlazes } from './glaze.js';
+import { createMugProduct } from './product.js';
+import { defaultMugProfiles } from './profiles.js';
 
 const resources = { glazes: basicGlazes, fonts: basicFonts };
 

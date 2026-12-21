@@ -7,7 +7,7 @@
  * const mug = createMugProduct(resources);
  * <ProductConfigurator product={mug} model={MugModel} resources={resources} />
  */
-export { MugModel } from './MugModel';
+export { MugModel } from './MugModel.js';
 export {
   createMugProduct,
   defaultTextColors,
@@ -15,8 +15,8 @@ export {
   type MugProduct,
   type MugProductSettings,
   type MugValues,
-} from './product';
-export { basicFonts, basicGlazes, type GlazePreset, type MugResources } from './glaze';
+} from './product.js';
+export { basicFonts, basicGlazes, type GlazePreset, type MugResources } from './glaze.js';
 export {
   classicProfile,
   defaultMugProfiles,
@@ -26,7 +26,7 @@ export {
   type MugProfile,
   type PrintAreaSpec,
   type ProfileParams,
-} from './profiles';
+} from './profiles.js';
 export {
   buildBodyProfile,
   createBodyGeometry,
@@ -36,4 +36,4 @@ export {
   outerRadiusAt,
   printAreaSize,
   type MugDetail,
-} from './geometry';
+} from './geometry.js';

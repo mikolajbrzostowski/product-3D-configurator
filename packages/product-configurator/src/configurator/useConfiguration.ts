@@ -4,8 +4,8 @@ import {
   normalizeConfiguration,
   setOptionValue,
   type ConfigurationOf,
-} from '../core/configuration';
-import type { ProductDefinition, ValuesOf } from '../core/definition';
+} from '../core/configuration.js';
+import type { ProductDefinition, ValuesOf } from '../core/definition.js';
 
 /** Options of {@link useConfiguration}. */
 export interface UseConfigurationOptions<P extends ProductDefinition> {

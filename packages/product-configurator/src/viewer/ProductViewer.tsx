@@ -10,9 +10,9 @@ import {
   type CSSProperties,
   type ReactNode,
 } from 'react';
-import type { ConfigurationValues } from '../core/definition';
-import { ErrorBoundary } from './ErrorBoundary';
-import { Studio, type OrbitSettings } from './Studio';
+import type { ConfigurationValues } from '../core/definition.js';
+import { ErrorBoundary } from './ErrorBoundary.js';
+import { Studio, type OrbitSettings } from './Studio.js';
 
 /**
  * Props received by a product model component — the primary extension point of the library.

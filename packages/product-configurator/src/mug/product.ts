@@ -6,9 +6,9 @@ import type {
   SelectOption,
   TextOption,
   ValuesOf,
-} from '../core/definition';
-import type { MugResources } from './glaze';
-import { defaultMugProfiles } from './profiles';
+} from '../core/definition.js';
+import type { MugResources } from './glaze.js';
+import { defaultMugProfiles } from './profiles.js';
 
 /** The options of the mug product. */
 export type MugOptions = {

@@ -13,7 +13,7 @@ import {
   Vector3,
   type BufferGeometry,
 } from 'three';
-import type { MugProfile } from './profiles';
+import type { MugProfile } from './profiles.js';
 
 /** Tessellation settings. */
 export interface MugDetail {

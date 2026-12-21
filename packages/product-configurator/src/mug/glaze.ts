@@ -1,5 +1,5 @@
-import type { FontDefinition } from '../text/fonts';
-import type { MugProfile } from './profiles';
+import type { FontDefinition } from '../text/fonts.js';
+import type { MugProfile } from './profiles.js';
 
 /**
  * A ceramic glaze rendered with a physically based material (`MeshPhysicalMaterial`).

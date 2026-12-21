@@ -1,8 +1,8 @@
 import { useThree } from '@react-three/fiber';
 import { useEffect, useMemo } from 'react';
 import { CanvasTexture, SRGBColorSpace } from 'three';
-import { fontShorthand, loadFont, type FontDefinition } from './fonts';
-import { layoutText } from './layout';
+import { fontShorthand, loadFont, type FontDefinition } from './fonts.js';
+import { layoutText } from './layout.js';
 
 /** Options of {@link useCanvasTextTexture}. */
 export interface CanvasTextOptions {
